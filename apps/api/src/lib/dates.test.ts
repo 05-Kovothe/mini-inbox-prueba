@@ -19,6 +19,11 @@ describe('parseProviderDate', () => {
 })
 
 describe('formatProviderDate', () => {
+  it('formatea en hora de Colombia sin importar la zona horaria del servidor', () => {
+    expect(formatProviderDate(new Date('2026-11-18T21:40:00Z'))).toBe('18/11/2026 16:40')
+    expect(formatProviderDate(new Date('2026-01-05T03:07:00Z'))).toBe('04/01/2026 22:07')
+  })
+
   it('produce un texto que parseProviderDate puede leer de vuelta', () => {
     const formatted = formatProviderDate(new Date())
     expect(() => parseProviderDate(formatted)).not.toThrow()

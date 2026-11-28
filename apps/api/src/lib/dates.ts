@@ -1,15 +1,25 @@
-const pad = (value: number) => String(value).padStart(2, '0')
+const colombiaFormatter = new Intl.DateTimeFormat('es-CO', {
+  timeZone: 'America/Bogota',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23'
+})
 
 /**
- * El proveedor de WhatsApp maneja las fechas como "dd/mm/yyyy HH:mm".
+ * El proveedor de WhatsApp maneja las fechas como "dd/mm/yyyy HH:mm" en hora de Colombia.
  * Usamos el mismo formato para que todo sea consistente.
+ *
+ * Se formatea explícitamente en America/Bogota para no depender de la zona horaria
+ * del servidor (en la nube suele ser UTC, lo que dejaría los mensajes nuevos 5 horas adelantados).
  */
 export const formatProviderDate = (date: Date): string => {
-  const day = pad(date.getDate())
-  const month = pad(date.getMonth() + 1)
-  const hours = pad(date.getHours())
-  const minutes = pad(date.getMinutes())
-  return `${day}/${month}/${date.getFullYear()} ${hours}:${minutes}`
+  const parts = Object.fromEntries(
+    colombiaFormatter.formatToParts(date).map((part) => [part.type, part.value])
+  )
+  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`
 }
 
 const PROVIDER_DATE_REGEX = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/
