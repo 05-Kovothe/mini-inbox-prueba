@@ -11,3 +11,16 @@ export const formatProviderDate = (date: Date): string => {
   const minutes = pad(date.getMinutes())
   return `${day}/${month}/${date.getFullYear()} ${hours}:${minutes}`
 }
+
+const PROVIDER_DATE_REGEX = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/
+
+/**
+ * Convierte una fecha del proveedor ("dd/mm/yyyy HH:mm", hora de Colombia) en un Date.
+ * Colombia está siempre en UTC-5 (no tiene horario de verano).
+ */
+export const parseProviderDate = (value: string): Date => {
+  const match = PROVIDER_DATE_REGEX.exec(value)
+  if (!match) throw new Error(`Fecha con formato inválido: "${value}"`)
+  const [, day, month, year, hours, minutes] = match
+  return new Date(`${year}-${month}-${day}T${hours}:${minutes}:00-05:00`)
+}
