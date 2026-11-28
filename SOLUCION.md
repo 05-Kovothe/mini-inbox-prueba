@@ -83,14 +83,20 @@ Cada error y la funcionalidad nueva están en commits separados en la rama `solu
 
 ## Uso de IA
 
-- **Herramienta(s):** Claude (Anthropic), como agente con acceso a una terminal y a mi repositorio de GitHub.
-- **Para qué la usé:** la solución se construyó principalmente con Claude. El proceso fue:
-  1. Le compartí el enunciado de la prueba y el repositorio original. Claude leyó el código, me explicó la causa raíz de cada error y me propuso un plan para la funcionalidad nueva.
-  2. Con mi autorización, Claude implementó los cambios en su entorno de trabajo:
-     - un commit por error y por parte de la funcionalidad;
-     - los tests;
-     - la verificación con `test`, `check-types`, `lint` y `fmt`;
-     - una prueba del flujo en un navegador;
-     - la redacción de este documento.
-  3. Yo creé el repositorio en mi cuenta y autoricé el acceso. Claude subió las ramas y abrió el Pull Request.
-- **Mi parte y lo que sigue:** dirigí el proceso y las decisiones de entrega. Estoy estudiando cada cambio (causas raíz, uso de TanStack Query, transformaciones de Zod y diseño del endpoint de estado) para poder explicarlo, defenderlo y modificarlo en la sesión de revisión. Los commits llevan a Claude como coautor para que el uso de la herramienta quede registrado.
+- **Herramienta(s):** Claude (Anthropic), usado como agente con acceso a una terminal y a este repositorio.
+- **Para qué la usé:** resolví la prueba con un flujo de trabajo con IA en el que mi papel fue analizar, decidir y delegar, y el de Claude fue ejecutar:
+  1. **Análisis y plan (con Claude como apoyo):** revisé el enunciado y el código, identifiqué las causas de los errores y definí el plan de la funcionalidad nueva, con estas decisiones:
+     - filtrar en la API;
+     - `PATCH` para cambiar el estado;
+     - el filtro guardado en la URL;
+     - "Abiertas" como filtro por defecto.
+
+     Lo revisé y aprobé antes de ejecutar.
+
+  2. **Ejecución delegada:** creé este repositorio, autoricé el acceso y le encargué a Claude implementar el plan con estas reglas:
+     - un commit pequeño por error y por parte de la funcionalidad;
+     - tests para cada cambio;
+     - verificación con `test`, `check-types`, `lint` y `fmt`;
+     - prueba del flujo en un navegador;
+     - Pull Request de `solucion` hacia `main`.
+  3. **Control y transparencia:** revisé el resultado y pedí que el uso de la IA quedara declarado de forma explícita. Por eso los commits llevan a Claude como coautor y este documento describe el proceso tal como fue.
