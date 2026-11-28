@@ -5,8 +5,10 @@ import {
   conversationSchema,
   messageListSchema,
   messageSchema,
+  type ConversationFilter,
   type CreateConversationInput,
-  type SendMessageInput
+  type SendMessageInput,
+  type UpdateConversationStatusInput
 } from '@mini-inbox/types'
 
 const request = async <T>(path: string, schema: z.ZodType<T>, init?: RequestInit): Promise<T> => {
@@ -23,9 +25,16 @@ const request = async <T>(path: string, schema: z.ZodType<T>, init?: RequestInit
 }
 
 export const api = {
-  getConversations: () => request('/conversations', conversationListSchema),
+  getConversations: (status: ConversationFilter = 'all') =>
+    request(`/conversations?status=${status}`, conversationListSchema),
 
   getConversation: (id: string) => request(`/conversations/${id}`, conversationSchema),
+
+  updateConversationStatus: (id: string, input: UpdateConversationStatusInput) =>
+    request(`/conversations/${id}`, conversationSchema, {
+      method: 'PATCH',
+      body: JSON.stringify(input)
+    }),
 
   getMessages: (conversationId: string) =>
     request(`/conversations/${conversationId}/messages`, messageListSchema),

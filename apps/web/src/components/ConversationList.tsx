@@ -1,14 +1,22 @@
+import type { ConversationFilter } from '@mini-inbox/types'
+
 import { useConversations } from '../hooks/conversations.ts'
 
-type Props = { selectedId?: string; onSelect: (id: string) => void }
+const EMPTY_MESSAGE: Record<ConversationFilter, string> = {
+  open: 'No hay conversaciones abiertas',
+  resolved: 'No hay conversaciones resueltas',
+  all: 'No hay conversaciones'
+}
 
-export const ConversationList = ({ selectedId, onSelect }: Props) => {
-  const { data: conversations, isPending, isError } = useConversations()
+type Props = { selectedId?: string; onSelect: (id: string) => void; status: ConversationFilter }
+
+export const ConversationList = ({ selectedId, onSelect, status }: Props) => {
+  const { data: conversations, isPending, isError } = useConversations(status)
 
   if (isPending) return <p className="muted">Cargando conversaciones…</p>
   if (isError) return <p className="error">No se pudieron cargar</p>
   if (conversations.length === 0) {
-    return <p className="muted">No hay conversaciones</p>
+    return <p className="muted">{EMPTY_MESSAGE[status]}</p>
   }
 
   return (

@@ -10,42 +10,48 @@ export const seedConversations: Conversation[] = [
     contactName: 'Laura Gómez',
     contactPhone: '+573001234567',
     lastMessageAt: '03/11/2026 09:15',
-    lastMessagePreview: '¿Cuándo empiezan las inscripciones?'
+    lastMessagePreview: '¿Cuándo empiezan las inscripciones?',
+    status: 'open'
   },
   {
     id: 'c2',
     contactName: 'Andrés Rojas',
     contactPhone: '+573159876543',
     lastMessageAt: '18/11/2026 16:40',
-    lastMessagePreview: 'Gracias, ya pude ingresar a la plataforma'
+    lastMessagePreview: 'Gracias, ya pude ingresar a la plataforma',
+    status: 'open'
   },
   {
     id: 'c3',
     contactName: 'María Fernanda Díaz',
     contactPhone: '+573204567890',
     lastMessageAt: '28/10/2026 11:00',
-    lastMessagePreview: 'Necesito el certificado de notas'
+    lastMessagePreview: 'Necesito el certificado de notas',
+    status: 'open'
   },
   {
     id: 'c4',
     contactName: 'Julián Torres',
     contactPhone: '+573112223344',
     lastMessageAt: '18/11/2026 09:10',
-    lastMessagePreview: '¿El pago se puede hacer por PSE?'
+    lastMessagePreview: '¿El pago se puede hacer por PSE?',
+    status: 'open'
   },
   {
     id: 'c5',
     contactName: 'Camila Herrera',
     contactPhone: '+573015556677',
     lastMessageAt: '15/12/2025 14:20',
-    lastMessagePreview: 'Ok, muchas gracias'
+    lastMessagePreview: 'Ok, muchas gracias',
+    status: 'resolved'
   },
   {
     id: 'c6',
     contactName: 'Santiago Pérez',
     contactPhone: '+573187778899',
     lastMessageAt: '05/11/2026 08:30',
-    lastMessagePreview: '¿Tienen programas virtuales?'
+    lastMessagePreview: '¿Tienen programas virtuales?',
+    status: 'open'
   }
 ]
 

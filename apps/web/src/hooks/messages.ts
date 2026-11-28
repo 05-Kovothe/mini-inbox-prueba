@@ -16,11 +16,10 @@ export const useSendMessage = (conversationId: string) => {
   return useMutation({
     mutationFn: (input: SendMessageInput) => api.sendMessage(conversationId, input),
     onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['conversations', conversationId, 'messages'] }),
-        // Refresca la bandeja para mostrar el último mensaje
-        queryClient.invalidateQueries({ queryKey: ['conversation'] })
-      ])
+      // Las llaves de TanStack Query se comparan por prefijo: invalidar ['conversations']
+      // refresca la bandeja, el detalle y los mensajes de esta conversación.
+      // (Antes se invalidaba ['conversation'], en singular, que no coincide con ninguna query).
+      await queryClient.invalidateQueries({ queryKey: ['conversations'] })
     }
   })
 }
