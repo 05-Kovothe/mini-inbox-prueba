@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import type { Conversation, Message, MessageAuthor } from '@mini-inbox/types'
+import type { Conversation, ConversationStatus, Message, MessageAuthor } from '@mini-inbox/types'
 
 import { seedConversations, seedMessages } from './data/seed.ts'
 import { formatProviderDate } from './lib/dates.ts'
@@ -21,6 +21,13 @@ export const createStore = (
 
     getConversation: (id: string): Conversation | undefined => conversations.get(id),
 
+    updateStatus: (id: string, status: ConversationStatus): Conversation | undefined => {
+      const conversation = conversations.get(id)
+      if (!conversation) return undefined
+      conversation.status = status
+      return conversation
+    },
+
     listMessages: (conversationId: string): Message[] =>
       messages.filter((m) => m.conversationId === conversationId),
 
@@ -30,7 +37,8 @@ export const createStore = (
         contactName: input.contactName,
         contactPhone: input.contactPhone,
         lastMessageAt: formatProviderDate(new Date()),
-        lastMessagePreview: ''
+        lastMessagePreview: '',
+        status: 'open'
       }
       conversations.set(conversation.id, conversation)
       return conversation
