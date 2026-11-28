@@ -214,3 +214,41 @@ textarea {
   font-size: 0.875rem;
   margin: 0;
 }
+
+.status-filter {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-button {
+  flex: 1;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.filter-button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.status-badge.open {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge.resolved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-toggle {
+  margin-left: auto;
+}

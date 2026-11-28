@@ -3,10 +3,13 @@ import { useState } from 'react'
 import { ConversationDetail } from './components/ConversationDetail.tsx'
 import { ConversationList } from './components/ConversationList.tsx'
 import { NewConversationForm } from './components/NewConversationForm.tsx'
+import { StatusFilter } from './components/StatusFilter.tsx'
+import { useStatusFilter } from './hooks/statusFilter.ts'
 
 export const App = () => {
   const [selectedId, setSelectedId] = useState<string>()
   const [isCreating, setIsCreating] = useState(false)
+  const [statusFilter, setStatusFilter] = useStatusFilter()
 
   return (
     <div className="layout">
@@ -30,9 +33,15 @@ export const App = () => {
           />
         )}
 
+        <StatusFilter
+          value={statusFilter}
+          onChange={setStatusFilter}
+        />
+
         <ConversationList
           selectedId={selectedId}
           onSelect={setSelectedId}
+          status={statusFilter}
         />
       </aside>
 
