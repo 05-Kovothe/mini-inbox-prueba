@@ -83,11 +83,14 @@ Cada error y la funcionalidad nueva están en commits separados en la rama `solu
 
 ## Uso de IA
 
-- **Herramienta(s):** Claude (Anthropic).
-- **Para qué la usé:**
-  - Analizar el código del repositorio y encontrar la causa raíz de cada error.
-  - Proponer e implementar los cambios y los tests.
-  - Probar el flujo en el navegador.
-  - Ayudarme con los comandos de git y con la redacción de este documento.
-
-  Revisé los cambios y las decisiones de diseño para poder explicarlos y modificarlos. Los commits llevan a Claude como coautor.
+- **Herramienta(s):** Claude (Anthropic), como agente con acceso a una terminal y a mi repositorio de GitHub.
+- **Para qué la usé:** la solución se construyó principalmente con Claude. El proceso fue:
+  1. Le compartí el enunciado de la prueba y el repositorio original. Claude leyó el código, me explicó la causa raíz de cada error y me propuso un plan para la funcionalidad nueva.
+  2. Con mi autorización, Claude implementó los cambios en su entorno de trabajo:
+     - un commit por error y por parte de la funcionalidad;
+     - los tests;
+     - la verificación con `test`, `check-types`, `lint` y `fmt`;
+     - una prueba del flujo en un navegador;
+     - la redacción de este documento.
+  3. Yo creé el repositorio en mi cuenta y autoricé el acceso. Claude subió las ramas y abrió el Pull Request.
+- **Mi parte y lo que sigue:** dirigí el proceso y las decisiones de entrega. Estoy estudiando cada cambio (causas raíz, uso de TanStack Query, transformaciones de Zod y diseño del endpoint de estado) para poder explicarlo, defenderlo y modificarlo en la sesión de revisión. Los commits llevan a Claude como coautor para que el uso de la herramienta quede registrado.
