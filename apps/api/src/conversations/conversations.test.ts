@@ -65,3 +65,36 @@ describe('POST /api/conversations/:id/messages', () => {
     expect(response.statusCode).toBe(404)
   })
 })
+
+describe('POST /api/conversations', () => {
+  it.each(['+57 300 123 4567', '573001234567', '300-123-4567', '(300) 123 4567', '3001234567'])(
+    'acepta el celular "%s" y lo guarda como +573001234567',
+    async (contactPhone) => {
+      const app = buildApp()
+
+      const response = await app.inject({
+        method: 'POST',
+        url: '/api/conversations',
+        payload: { contactName: 'Ana Martínez', contactPhone }
+      })
+
+      expect(response.statusCode).toBe(201)
+      expect(response.json<Conversation>().contactPhone).toBe('+573001234567')
+    }
+  )
+
+  it.each(['123', '+57 200 123 4567', '+1 300 123 4567', '300 123 456'])(
+    'rechaza el celular "%s"',
+    async (contactPhone) => {
+      const app = buildApp()
+
+      const response = await app.inject({
+        method: 'POST',
+        url: '/api/conversations',
+        payload: { contactName: 'Ana Martínez', contactPhone }
+      })
+
+      expect(response.statusCode).toBe(400)
+    }
+  )
+})

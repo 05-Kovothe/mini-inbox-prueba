@@ -1,9 +1,18 @@
 import { z } from 'zod'
 
 /**
- * Celular colombiano. Ej: 3001234567
+ * Celular colombiano. Acepta el número como lo dicta una persona
+ * ("+57 300 123 4567", "300-123-4567", "(300) 123 4567", "3001234567"...)
+ * y lo normaliza al formato del proveedor de WhatsApp: "+573001234567".
  */
-export const phoneSchema = z.string().regex(/^3\d{9}$/, 'Número de celular inválido')
+export const phoneSchema = z
+  .string()
+  // 1. Limpiar: quitar espacios, guiones, paréntesis y el indicativo +57 / 57
+  .transform((value) => value.replace(/[\s\-()]/g, '').replace(/^\+?57(?=\d{10}$)/, ''))
+  // 2. Validar: 10 dígitos que empiezan por 3
+  .pipe(z.string().regex(/^3\d{9}$/, 'Número de celular inválido'))
+  // 3. Normalizar: guardar siempre con indicativo, igual que los datos existentes
+  .transform((digits) => `+57${digits}`)
 
 export const ConversationRawSchema = {
   id: z.string(),
